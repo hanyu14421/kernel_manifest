@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  OnePlus 12 (PJD110 / sm8650 / pineapple) 私人 manifest
+
+  相对官方 OnePlusOSS/kernel_manifest 的 oneplus_12_v.xml，唯一改动：
+    origin remote 从 https://github.com/OnePlusOSS 改成 https://github.com/hanyu14421
+  三个内核项目保持同名 fork，因此其余 14 个 CodeLinaro 项目不受影响。
+
+  用法：
+    repo init -u https://github.com/hanyu14421/kernel_manifest \
+         -b oneplus/sm8650 -m oneplus_12_v.xml --depth=1
+    repo sync -c -j4
+
+  要改内核代码：在 kernel_platform/msm-kernel 里改，建分支推回自己的 fork，
+  再把下面三个 project 的 revision 改成你的分支名（或直接推原分支）。
+-->
 <manifest>
   <remote fetch="https://git.codelinaro.org/clo/la" name="clo-la"/>
   <default remote="clo-la" revision="dummy_revision" sync-c="true" sync-tags="false"/>
-  <remote fetch="https://github.com/OnePlusOSS" name="origin"/>
+  <remote fetch="https://github.com/hanyu14421" name="origin"/>
   <project remote="origin" name="android_kernel_common_oneplus_sm8650" path="kernel_platform/common" revision="oneplus/sm8650_v_15.0.0_oneplus12">
     <linkfile dest="kernel_platform/.source_date_epoch_dir" src="."/>
   </project>
